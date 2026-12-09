@@ -497,7 +497,7 @@
           <div class="section-head" style="margin-bottom:22px">
             <div class="rule"></div>
             <h2>Book your free 30-minute Zoom</h2>
-            <p>Tell me a little about your family and when you're free. The form builds your booking request right here — copy it and send it to me by message (DM me the word <strong style="color:#fff">INFO</strong>), and I'll confirm your time.</p>
+            <p>Tell me a little about your family and when you're free. Fill out the form and it will open your email addressed to me at <a href="mailto:sheppardfamilyprotection@gmail.com" style="color:var(--gold-2);font-weight:700;text-decoration:none">sheppardfamilyprotection@gmail.com</a> — just hit send and I'll confirm your time. You can also call or text me anytime.</p>
           </div>
           <ul class="book-points">
             <li><b>Free, always.</b> Education first — no obligation to buy anything.</li>
@@ -508,12 +508,13 @@
           <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
             <a class="btn btn-gold" href="tel:+12094169870">Call (209) 416-9870</a>
             <a class="btn btn-outline" href="sms:+12094169870">Text Me</a>
+            <a class="btn btn-outline" href="mailto:sheppardfamilyprotection@gmail.com">Email Me</a>
           </div>
-          <p style="color:var(--on-navy-muted);font-size:.94rem;margin:14px 0 0">Call or text me anytime at <a href="tel:+12094169870" style="color:var(--gold-2);font-weight:700;text-decoration:none">(209) 416-9870</a> — if I miss you, I'll get right back to you.</p>
+          <p style="color:var(--on-navy-muted);font-size:.94rem;margin:14px 0 0">Call or text me anytime at <a href="tel:+12094169870" style="color:var(--gold-2);font-weight:700;text-decoration:none">(209) 416-9870</a> or email me at <a href="mailto:sheppardfamilyprotection@gmail.com" style="color:var(--gold-2);font-weight:700;text-decoration:none">sheppardfamilyprotection@gmail.com</a> — if I miss you, I'll get right back to you.</p>
         </div>
         <form class="req" id="reqForm">
           <h3>Your booking request</h3>
-          <p>Takes about a minute. Nothing is sent anywhere until you copy it and send it yourself.</p>
+          <p>Takes about a minute. When you submit, your email app will open with your request addressed to sheppardfamilyprotection@gmail.com — just hit send.</p>
           <label for="fName">Your name</label>
           <input id="fName" type="text" autocomplete="name" placeholder="e.g. Jordan Miller" required />
           <label for="fContact">Best phone or email to confirm your time</label>
@@ -543,11 +544,12 @@
           </select>
           <label for="fNotes">Anything I should know? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
           <textarea id="fNotes" placeholder="Kids' ages, mortgage, current coverage, questions…"></textarea>
-          <button class="btn btn-gold" type="submit">Build My Booking Request</button>
+          <button class="btn btn-gold" type="submit">Send My Booking Request by Email</button>
           <div class="req-output" id="reqOutput" role="status">
             <pre id="reqText"></pre>
-            <button class="btn btn-navy" type="button" id="copyBtn">Copy Request</button>
-            <p style="margin:10px 0 0;font-size:.88rem;color:var(--muted)" id="copyNote">Now text it to Jeremiah at (209) 416-9870 — or DM the word INFO on social — and he'll confirm your Zoom time.</p>
+            <a class="btn btn-navy" id="emailBtn" href="mailto:sheppardfamilyprotection@gmail.com" style="text-decoration:none">Open Email to Send to Jeremiah</a>
+            <button class="btn btn-navy" type="button" id="copyBtn" style="margin-top:10px;background:transparent;color:var(--ink);border-color:var(--line)">Copy Request Instead</button>
+            <p style="margin:10px 0 0;font-size:.88rem;color:var(--muted)" id="copyNote">Your email will go to sheppardfamilyprotection@gmail.com. If email doesn't open, you can copy the request above and text it to Jeremiah at (209) 416-9870.</p>
           </div>
         </form>
       </div>
@@ -563,6 +565,7 @@
         <p>Life Insurance · PHP Agency<br />Earn Your Lifestyle (EYL) Team<br />Fort Worth, Texas — serving all of Texas by Zoom</p>
         <p>Direct trainer &amp; leader: Laderrion</p>
         <p>Call or text: <a href="tel:+12094169870">(209) 416-9870</a></p>
+        <p>Email: <a href="mailto:sheppardfamilyprotection@gmail.com">sheppardfamilyprotection@gmail.com</a></p>
       </div>
       <div>
         <h4>Coverage</h4>
@@ -614,18 +617,21 @@
   years.addEventListener('input', updateEst);
   updateEst();
 
-  // Booking request builder — builds a message in-page; visitor copies & sends it.
+  // Booking request — opens visitor's email addressed to Jeremiah.
   var form = document.getElementById('reqForm');
   var output = document.getElementById('reqOutput');
   var reqText = document.getElementById('reqText');
   var copyBtn = document.getElementById('copyBtn');
   var copyNote = document.getElementById('copyNote');
+  var emailBtn = document.getElementById('emailBtn');
+  var bookingEmail = 'sheppardfamilyprotection@gmail.com';
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    var visitorName = document.getElementById('fName').value.trim();
     var lines = [
       'Hi Jeremiah — I\'d like to book a free 30-minute Zoom about life insurance.',
       '',
-      'Name: ' + document.getElementById('fName').value.trim(),
+      'Name: ' + visitorName,
       'Reach me at: ' + document.getElementById('fContact').value.trim(),
       'I\'m protecting: ' + document.getElementById('fWho').value,
       'Interested in: ' + document.getElementById('fInterest').value,
@@ -633,14 +639,24 @@
     ];
     var notes = document.getElementById('fNotes').value.trim();
     if (notes) lines.push('Notes: ' + notes);
-    reqText.textContent = lines.join('\n');
+    var bodyText = lines.join('\n');
+    reqText.textContent = bodyText;
+    var subject = 'Booking Request — Free Zoom' + (visitorName ? ' from ' + visitorName : '');
+    var mailto = 'mailto:' + bookingEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
+    if (emailBtn) emailBtn.href = mailto;
     output.classList.add('show');
-    copyBtn.textContent = 'Copy Request';
+    copyBtn.textContent = 'Copy Request Instead';
     output.scrollIntoView({behavior:'smooth', block:'nearest'});
+    // Open the email client addressed to Jeremiah via a temporary link click
+    var tmpLink = document.createElement('a');
+    tmpLink.href = mailto;
+    document.body.appendChild(tmpLink);
+    tmpLink.click();
+    document.body.removeChild(tmpLink);
   });
   copyBtn.addEventListener('click', function(){
     var text = reqText.textContent;
-    function done(){ copyBtn.textContent = 'Copied ✓ — Now Send It to Jeremiah'; }
+    function done(){ copyBtn.textContent = 'Copied ✓'; }
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
     } else { fallback(); }
