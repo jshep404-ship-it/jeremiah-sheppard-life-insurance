@@ -514,7 +514,7 @@
         <h1>If something happened to you tomorrow, <span class="gold-word">your family shouldn't have to wonder what's next.</span></h1>
         <p class="lede">I help Texas families understand life insurance in plain language — what it is, what it costs, and which kind fits your family — on a free 30-minute Zoom. No pressure. Just the information, so you can make a real plan instead of hoping for the best.</p>
         <div class="hero-ctas">
-          <a class="btn btn-gold" href="#book">Book a Conversation</a>
+          <a class="btn btn-gold" href="#free-review">Get My Free Review</a>
           <a class="btn btn-outline" href="#how">See How It Works</a>
         </div>
         <div class="hero-name">Jeremiah Sheppard <span>· PHP Agency — Earn Your Lifestyle</span></div>
@@ -525,6 +525,62 @@
       </figure>
     </div>
   </div>
+
+  <!-- GET MY FREE REVIEW -->
+  <section class="review" id="free-review">
+    <div class="wrap">
+      <div class="review-grid">
+        <div>
+          <p class="eyebrow">Free Protection Review</p>
+          <div class="section-head" style="margin-bottom:18px">
+            <h2>Get My Free Review</h2>
+            <p>Not sure if what you have is enough — or where to even start? Request a free review and we'll look at your situation together: your mortgage, any coverage you already have (including through work), and what fits your budget. No obligation, and no pressure to buy anything.</p>
+          </div>
+          <ol class="review-steps">
+            <li><span class="num" aria-hidden="true">1</span><div><b>Tell me where to reach you</b><span>Fill in the short form — it takes about a minute.</span></div></li>
+            <li><span class="num" aria-hidden="true">2</span><div><b>I'll reach out to schedule</b><span>By call, text, or email — whichever you prefer — to find a time that works for you.</span></div></li>
+            <li><span class="num" aria-hidden="true">3</span><div><b>We review your options together</b><span>A short educational Zoom led with my broker, Ladarrin, using your real numbers.</span></div></li>
+          </ol>
+          <p class="review-note">A review is educational only. Eligibility and pricing are set by the insurance carrier's underwriting based on age, health, and other factors — nothing here is a quote or a promise of approval. Prefer to talk first? Call or text me at <a href="tel:+12094169870" style="color:var(--gold-700);font-weight:700;text-decoration:none">(209) 416-9870</a>.</p>
+        </div>
+        <form class="req" id="reviewForm">
+          <h3>Request my free review</h3>
+          <p>When you submit, your email app will open with your request addressed to sheppardfamilyprotection@gmail.com — just hit send, and I'll get back to you.</p>
+          <label for="rName">Your name <span class="req-mark" aria-hidden="true">*</span></label>
+          <input id="rName" type="text" autocomplete="name" placeholder="e.g. Jordan Miller" required />
+          <div class="form-row">
+            <div>
+              <label for="rPhone">Phone <span class="req-mark" aria-hidden="true">*</span></label>
+              <input id="rPhone" type="tel" autocomplete="tel" placeholder="(555) 555-5555" required />
+            </div>
+            <div>
+              <label for="rEmail">Email <span class="req-mark" aria-hidden="true">*</span></label>
+              <input id="rEmail" type="email" autocomplete="email" placeholder="you@email.com" required />
+            </div>
+          </div>
+          <label for="rInterest">I'm interested in <span class="req-mark" aria-hidden="true">*</span></label>
+          <select id="rInterest" required>
+            <option value="" selected>Choose one…</option>
+            <option>Mortgage protection</option>
+            <option>Term life</option>
+            <option>Permanent life</option>
+            <option>Not sure yet — help me figure it out</option>
+          </select>
+          <label class="consent" for="rConsent">
+            <input id="rConsent" type="checkbox" required />
+            <span>I agree to be contacted by Jeremiah Sheppard / Sheppard Life Co by call, text, or email about my free review. Message and data rates may apply for texts; reply STOP to opt out. <span class="req-mark" aria-hidden="true">*</span></span>
+          </label>
+          <button class="btn btn-gold btn-block" type="submit">Request My Free Review</button>
+          <div class="req-output" id="reviewOutput" role="status">
+            <pre id="reviewText"></pre>
+            <a class="btn btn-navy btn-block" id="reviewEmailBtn" href="mailto:sheppardfamilyprotection@gmail.com" style="text-decoration:none">Open Email to Send to Jeremiah</a>
+            <button class="btn btn-ghost btn-block" type="button" id="reviewCopyBtn" style="margin-top:10px">Copy Request Instead</button>
+            <p style="margin:10px 0 0;font-size:.88rem;color:var(--muted)" id="reviewCopyNote">Your email will go to sheppardfamilyprotection@gmail.com. If email doesn't open, you can copy the request above and text it to Jeremiah at (209) 416-9870.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
 
   <!-- TRUST STRIP -->
   <div class="trust">
@@ -819,62 +875,6 @@
         </article>
       </div>
       <p class="fineprint">*Example only, from a commonly quoted scenario for a healthy non-smoker in their mid-30s. Your price depends on your age, health, and underwriting — nobody can promise you a price before an application. That's exactly what the free Zoom is for: getting your real number.</p>
-    </div>
-  </section>
-
-  <!-- GET MY FREE REVIEW -->
-  <section class="review" id="free-review">
-    <div class="wrap">
-      <div class="review-grid">
-        <div>
-          <p class="eyebrow">Free Protection Review</p>
-          <div class="section-head" style="margin-bottom:18px">
-            <h2>Get My Free Review</h2>
-            <p>Not sure if what you have is enough — or where to even start? Request a free review and we'll look at your situation together: your mortgage, any coverage you already have (including through work), and what fits your budget. No obligation, and no pressure to buy anything.</p>
-          </div>
-          <ol class="review-steps">
-            <li><span class="num" aria-hidden="true">1</span><div><b>Tell me where to reach you</b><span>Fill in the short form — it takes about a minute.</span></div></li>
-            <li><span class="num" aria-hidden="true">2</span><div><b>I'll reach out to schedule</b><span>By call, text, or email — whichever you prefer — to find a time that works for you.</span></div></li>
-            <li><span class="num" aria-hidden="true">3</span><div><b>We review your options together</b><span>A short educational Zoom led with my broker, Ladarrin, using your real numbers.</span></div></li>
-          </ol>
-          <p class="review-note">A review is educational only. Eligibility and pricing are set by the insurance carrier's underwriting based on age, health, and other factors — nothing here is a quote or a promise of approval. Prefer to talk first? Call or text me at <a href="tel:+12094169870" style="color:var(--gold-700);font-weight:700;text-decoration:none">(209) 416-9870</a>.</p>
-        </div>
-        <form class="req" id="reviewForm">
-          <h3>Request my free review</h3>
-          <p>When you submit, your email app will open with your request addressed to sheppardfamilyprotection@gmail.com — just hit send, and I'll get back to you.</p>
-          <label for="rName">Your name <span class="req-mark" aria-hidden="true">*</span></label>
-          <input id="rName" type="text" autocomplete="name" placeholder="e.g. Jordan Miller" required />
-          <div class="form-row">
-            <div>
-              <label for="rPhone">Phone <span class="req-mark" aria-hidden="true">*</span></label>
-              <input id="rPhone" type="tel" autocomplete="tel" placeholder="(555) 555-5555" required />
-            </div>
-            <div>
-              <label for="rEmail">Email <span class="req-mark" aria-hidden="true">*</span></label>
-              <input id="rEmail" type="email" autocomplete="email" placeholder="you@email.com" required />
-            </div>
-          </div>
-          <label for="rInterest">I'm interested in <span class="req-mark" aria-hidden="true">*</span></label>
-          <select id="rInterest" required>
-            <option value="" selected>Choose one…</option>
-            <option>Mortgage protection</option>
-            <option>Term life</option>
-            <option>Permanent life</option>
-            <option>Not sure yet — help me figure it out</option>
-          </select>
-          <label class="consent" for="rConsent">
-            <input id="rConsent" type="checkbox" required />
-            <span>I agree to be contacted by Jeremiah Sheppard / Sheppard Life Co by call, text, or email about my free review. Message and data rates may apply for texts; reply STOP to opt out. <span class="req-mark" aria-hidden="true">*</span></span>
-          </label>
-          <button class="btn btn-gold btn-block" type="submit">Request My Free Review</button>
-          <div class="req-output" id="reviewOutput" role="status">
-            <pre id="reviewText"></pre>
-            <a class="btn btn-navy btn-block" id="reviewEmailBtn" href="mailto:sheppardfamilyprotection@gmail.com" style="text-decoration:none">Open Email to Send to Jeremiah</a>
-            <button class="btn btn-ghost btn-block" type="button" id="reviewCopyBtn" style="margin-top:10px">Copy Request Instead</button>
-            <p style="margin:10px 0 0;font-size:.88rem;color:var(--muted)" id="reviewCopyNote">Your email will go to sheppardfamilyprotection@gmail.com. If email doesn't open, you can copy the request above and text it to Jeremiah at (209) 416-9870.</p>
-          </div>
-        </form>
-      </div>
     </div>
   </section>
 
