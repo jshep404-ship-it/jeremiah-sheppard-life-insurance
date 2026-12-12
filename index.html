@@ -358,6 +358,25 @@
   .req-output.show{display:block}
   .req-output pre{white-space:pre-wrap;font:inherit;font-size:.94rem;margin:0 0 12px}
   .req-output .btn{min-height:44px}
+  /* AJAX form status (Free Review + Join the Team) */
+  form.req .btn:disabled{opacity:.65;cursor:wait;transform:none;box-shadow:none}
+  form.req input[aria-invalid="true"],form.req select[aria-invalid="true"],form.req textarea[aria-invalid="true"]{border-color:#b3261e;outline:2px solid rgba(179,38,30,.25)}
+  form.req .consent[aria-invalid="true"]{border-color:#b3261e;outline:2px solid rgba(179,38,30,.25)}
+  .form-status{display:none;margin-top:18px;border-radius:var(--r-sm);padding:18px;background:var(--surface-2);border:1px solid var(--line-strong)}
+  .form-status.show{display:block}
+  .form-status:focus{outline:3px solid var(--gold-500);outline-offset:2px}
+  .form-status h4{font-family:"Playfair Display",serif;font-size:1.32rem;margin:0 0 8px;color:var(--ink)}
+  .form-status p{margin:0;color:var(--ink-2)}
+  .form-status p + p{margin-top:10px}
+  .form-status a{color:var(--gold-700);font-weight:700}
+  .form-status.success{border-color:var(--gold-500);background:linear-gradient(160deg,#ffffff,#faf3df);text-align:center;padding:30px 24px}
+  .form-status.success .status-check{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;background:var(--gold-grad);display:grid;place-items:center;box-shadow:0 10px 22px rgba(154,122,56,.35)}
+  .form-status.error{border-color:#d9a49e;background:#fdf3f2}
+  .form-status.error h4{color:#7a211a}
+  .form-status.error p{color:#6b2a23}
+  .form-status.error a{color:#7a211a}
+  form.req.submitted > *:not(.form-status){display:none}
+  form.req.submitted .form-status{margin-top:0}
 
   /* ============ FREE REVIEW (lead capture) ============ */
   .review{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
@@ -543,9 +562,9 @@
           </ol>
           <p class="review-note">A review is educational only. Eligibility and pricing are set by the insurance carrier's underwriting based on age, health, and other factors — nothing here is a quote or a promise of approval. Prefer to talk first? Call or text me at <a href="tel:+12094169870" style="color:var(--gold-700);font-weight:700;text-decoration:none">(209) 416-9870</a>.</p>
         </div>
-        <form class="req" id="reviewForm">
+        <form class="req" id="reviewForm" novalidate>
           <h3>Request my free review</h3>
-          <p>When you submit, your email app will open with your request addressed to sheppardfamilyprotection@gmail.com — just hit send, and I'll get back to you.</p>
+          <p>Fill this out and hit submit — your request goes straight to Jeremiah, and he'll reach out to schedule your free review.</p>
           <label for="rName">Your name <span class="req-mark" aria-hidden="true">*</span></label>
           <input id="rName" type="text" autocomplete="name" placeholder="e.g. Jordan Miller" required />
           <div class="form-row">
@@ -570,13 +589,8 @@
             <input id="rConsent" type="checkbox" required />
             <span>I agree to be contacted by Jeremiah Sheppard / Sheppard Life Co by call, text, or email about my free review. Message and data rates may apply for texts; reply STOP to opt out. <span class="req-mark" aria-hidden="true">*</span></span>
           </label>
-          <button class="btn btn-gold btn-block" type="submit">Request My Free Review</button>
-          <div class="req-output" id="reviewOutput" role="status">
-            <pre id="reviewText"></pre>
-            <a class="btn btn-navy btn-block" id="reviewEmailBtn" href="mailto:sheppardfamilyprotection@gmail.com" style="text-decoration:none">Open Email to Send to Jeremiah</a>
-            <button class="btn btn-ghost btn-block" type="button" id="reviewCopyBtn" style="margin-top:10px">Copy Request Instead</button>
-            <p style="margin:10px 0 0;font-size:.88rem;color:var(--muted)" id="reviewCopyNote">Your email will go to sheppardfamilyprotection@gmail.com. If email doesn't open, you can copy the request above and text it to Jeremiah at (209) 416-9870.</p>
-          </div>
+          <button class="btn btn-gold btn-block" type="submit" id="reviewSubmitBtn">Request My Free Review</button>
+          <div class="form-status" id="reviewStatus" role="status" aria-live="polite" tabindex="-1"></div>
         </form>
       </div>
     </div>
@@ -927,9 +941,9 @@
             <li><b>Honest expectations.</b> This is commission-based sales work: you'll learn to book appointments, present, and follow up, and earnings aren't guaranteed. The state licensing steps and any startup costs get walked through up front, before you commit to anything.</li>
           </ul>
         </div>
-        <form class="req" id="joinForm">
+        <form class="req" id="joinForm" novalidate>
           <h3>Tell me you're interested</h3>
-          <p>When you submit, your email app will open with your message addressed to sheppardfamilyprotection@gmail.com — just hit send, and I'll reach out so we can talk it through.</p>
+          <p>Fill this out and hit submit — your message goes straight to Jeremiah, and he'll reach out so you can talk it through.</p>
           <label for="jName">Your name <span class="req-mark" aria-hidden="true">*</span></label>
           <input id="jName" type="text" autocomplete="name" placeholder="e.g. Jordan Miller" required />
           <div class="form-row">
@@ -948,13 +962,8 @@
             <input id="jConsent" type="checkbox" required />
             <span>I agree to be contacted by Jeremiah Sheppard / Sheppard Life Co by call, text, or email about joining the team. Message and data rates may apply for texts; reply STOP to opt out. <span class="req-mark" aria-hidden="true">*</span></span>
           </label>
-          <button class="btn btn-gold btn-block" type="submit">I'm Interested — Contact Me</button>
-          <div class="req-output" id="joinOutput" role="status">
-            <pre id="joinText"></pre>
-            <a class="btn btn-navy btn-block" id="joinEmailBtn" href="mailto:sheppardfamilyprotection@gmail.com" style="text-decoration:none">Open Email to Send to Jeremiah</a>
-            <button class="btn btn-ghost btn-block" type="button" id="joinCopyBtn" style="margin-top:10px">Copy Message Instead</button>
-            <p style="margin:10px 0 0;font-size:.88rem;color:var(--muted)" id="joinCopyNote">Your email will go to sheppardfamilyprotection@gmail.com. If email doesn't open, you can copy the message above and text it to Jeremiah at (209) 416-9870.</p>
-          </div>
+          <button class="btn btn-gold btn-block" type="submit" id="joinSubmitBtn">I'm Interested — Contact Me</button>
+          <div class="form-status" id="joinStatus" role="status" aria-live="polite" tabindex="-1"></div>
         </form>
       </div>
     </div>
@@ -1275,88 +1284,187 @@
     }
   });
 
-  /* ---------- Free Review + Join the Team forms (same mailto compose as booking) ---------- */
-  function setupLeadForm(cfg){
-    var leadForm = document.getElementById(cfg.formId);
-    if (!leadForm) return;
-    var leadOutput = document.getElementById(cfg.outputId);
-    var leadText = document.getElementById(cfg.textId);
-    var leadEmailBtn = document.getElementById(cfg.emailBtnId);
-    var leadCopyBtn = document.getElementById(cfg.copyBtnId);
-    var leadCopyNote = document.getElementById(cfg.copyNoteId);
+  /* ---------- Free Review + Join the Team forms (AJAX submission via FormSubmit) ---------- */
+  var FORMSUBMIT_URL = 'https://formsubmit.co/ajax/sheppardfamilyprotection@gmail.com';
 
-    leadForm.addEventListener('submit', function(e){
-      e.preventDefault();
-      var bodyText = cfg.buildBody();
-      leadText.textContent = bodyText;
-      var mailto = 'mailto:' + bookingEmail + '?subject=' + encodeURIComponent(cfg.subject()) + '&body=' + encodeURIComponent(bodyText);
-      if (leadEmailBtn) leadEmailBtn.href = mailto;
-      leadOutput.classList.add('show');
-      leadCopyBtn.textContent = cfg.copyLabel;
-      leadOutput.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      var tmpLink = document.createElement('a');
-      tmpLink.href = mailto;
-      document.body.appendChild(tmpLink);
-      tmpLink.click();
-      document.body.removeChild(tmpLink);
-    });
-
-    leadCopyBtn.addEventListener('click', function(){
-      var text = leadText.textContent;
-      function done(){ leadCopyBtn.textContent = 'Copied ✓'; }
-      if (navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
-      } else { fallback(); }
-      function fallback(){
-        var ta = document.createElement('textarea');
-        ta.value = text; document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); done(); } catch (err){ leadCopyNote.textContent = 'Copy didn\'t work on this device — you can select the text above and copy it manually.'; }
-        document.body.removeChild(ta);
-      }
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, function(c){
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
 
-  setupLeadForm({
-    formId: 'reviewForm', outputId: 'reviewOutput', textId: 'reviewText',
-    emailBtnId: 'reviewEmailBtn', copyBtnId: 'reviewCopyBtn', copyNoteId: 'reviewCopyNote',
-    copyLabel: 'Copy Request Instead',
-    subject: function(){
-      var n = document.getElementById('rName').value.trim();
-      return 'Free Review Request' + (n ? ' from ' + n : '');
+  function setupAjaxForm(cfg){
+    var ajaxForm = document.getElementById(cfg.formId);
+    if (!ajaxForm) return;
+    var status = document.getElementById(cfg.statusId);
+    var submitBtn = ajaxForm.querySelector('button[type="submit"]');
+    var submitLabel = submitBtn ? submitBtn.textContent : '';
+    var sending = false;
+
+    function showStatus(kind, html){
+      status.className = 'form-status show ' + kind;
+      status.innerHTML = html;
+    }
+    function clearInvalid(el){
+      if (!el) return;
+      el.removeAttribute('aria-invalid');
+      var wrap = el.closest ? el.closest('.consent') : null;
+      if (wrap) wrap.removeAttribute('aria-invalid');
+    }
+    /* Clear a field's invalid mark as soon as the visitor fixes it */
+    ajaxForm.addEventListener('input', function(e){ clearInvalid(e.target); });
+    ajaxForm.addEventListener('change', function(e){ clearInvalid(e.target); });
+
+    function validate(){
+      var nameEl = document.getElementById(cfg.nameId);
+      var phoneEl = document.getElementById(cfg.phoneId);
+      var emailEl = document.getElementById(cfg.emailId);
+      var consentEl = document.getElementById(cfg.consentId);
+      var problems = [];
+      var firstBad = null;
+      function flag(el, message){
+        problems.push(message);
+        if (el){
+          el.setAttribute('aria-invalid', 'true');
+          var wrap = el.closest ? el.closest('.consent') : null;
+          if (wrap) wrap.setAttribute('aria-invalid', 'true');
+          if (!firstBad) firstBad = el;
+        }
+      }
+      [nameEl, phoneEl, emailEl, consentEl].forEach(clearInvalid);
+
+      var name = nameEl.value.trim();
+      if (name.length < 2) flag(nameEl, 'your name');
+
+      var phoneDigits = phoneEl.value.replace(/\D/g, '');
+      if (phoneDigits.length === 11 && phoneDigits.charAt(0) === '1') phoneDigits = phoneDigits.slice(1);
+      if (phoneDigits.length !== 10) flag(phoneEl, 'a valid 10-digit phone number');
+
+      var email = emailEl.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) flag(emailEl, 'a valid email address');
+
+      if (cfg.extraValidate) cfg.extraValidate(flag);
+
+      if (!consentEl.checked) flag(consentEl, 'the consent checkbox');
+
+      return { problems: problems, firstBad: firstBad, name: name };
+    }
+
+    ajaxForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (sending) return;
+
+      var check = validate();
+      if (check.problems.length){
+        var list = check.problems.length === 1
+          ? check.problems[0]
+          : check.problems.slice(0, -1).join(', ') + ' and ' + check.problems[check.problems.length - 1];
+        showStatus('error',
+          '<h4>Almost there</h4>' +
+          '<p>Please add ' + escapeHtml(list) + ', then hit submit again.</p>');
+        status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (check.firstBad) check.firstBad.focus();
+        return;
+      }
+
+      var payload = cfg.buildPayload();
+      payload._subject = cfg.subject;
+      payload._template = 'table';
+      payload._captcha = 'false';
+
+      sending = true;
+      ajaxForm.setAttribute('aria-busy', 'true');
+      if (submitBtn){
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+      }
+      status.className = 'form-status';
+      status.innerHTML = '';
+
+      var controller = ('AbortController' in window) ? new AbortController() : null;
+      var timer = controller ? setTimeout(function(){ controller.abort(); }, 20000) : null;
+
+      fetch(FORMSUBMIT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller ? controller.signal : undefined
+      }).then(function(res){
+        return res.json().catch(function(){ return null; }).then(function(data){
+          var ok = res.ok && data && (data.success === true || data.success === 'true');
+          if (!ok) throw new Error('Submission failed');
+          return data;
+        });
+      }).then(function(){
+        if (timer) clearTimeout(timer);
+        var firstName = check.name.split(/\s+/)[0];
+        ajaxForm.classList.add('submitted');
+        showStatus('success',
+          '<div class="status-check" aria-hidden="true">' +
+            '<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.5l5 5L19.5 7" stroke="#241a04" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '</div>' +
+          '<h4>Thank you' + (firstName ? ', ' + escapeHtml(firstName) : '') + ' — ' + cfg.successHeading + '</h4>' +
+          '<p>' + cfg.successBody + '</p>' +
+          '<p>Need Jeremiah sooner? Call or text <a href="tel:+12094169870">(209) 416-9870</a>.</p>');
+        status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        status.focus();
+      }).catch(function(){
+        if (timer) clearTimeout(timer);
+        sending = false;
+        ajaxForm.removeAttribute('aria-busy');
+        if (submitBtn){
+          submitBtn.disabled = false;
+          submitBtn.textContent = submitLabel;
+        }
+        showStatus('error',
+          '<h4>Sorry — that didn\'t go through</h4>' +
+          '<p>Your information is still filled in above, so you can try submitting again in a moment. ' +
+          'Or reach Jeremiah directly: call or text <a href="tel:+12094169870">(209) 416-9870</a>, ' +
+          'or email <a href="mailto:sheppardfamilyprotection@gmail.com">sheppardfamilyprotection@gmail.com</a>.</p>');
+        status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        status.focus();
+      });
+    });
+  }
+
+  setupAjaxForm({
+    formId: 'reviewForm', statusId: 'reviewStatus',
+    nameId: 'rName', phoneId: 'rPhone', emailId: 'rEmail', consentId: 'rConsent',
+    subject: 'New Free Review Lead — Sheppard Life Co',
+    successHeading: 'your free review request is in.',
+    successBody: 'Jeremiah will reach out shortly by call, text, or email to schedule a time that works for you.',
+    extraValidate: function(flag){
+      var interestEl = document.getElementById('rInterest');
+      interestEl.removeAttribute('aria-invalid');
+      if (!interestEl.value) flag(interestEl, 'what you\'re interested in');
     },
-    buildBody: function(){
-      return [
-        'Hi Jeremiah — I\'d like my free protection review.',
-        '',
-        'Name: ' + document.getElementById('rName').value.trim(),
-        'Phone: ' + document.getElementById('rPhone').value.trim(),
-        'Email: ' + document.getElementById('rEmail').value.trim(),
-        'Interested in: ' + document.getElementById('rInterest').value,
-        'Consent: Yes — I agree to be contacted by call, text, or email about my free review.'
-      ].join('\n');
+    buildPayload: function(){
+      return {
+        'Name': document.getElementById('rName').value.trim(),
+        'Phone': document.getElementById('rPhone').value.trim(),
+        'Email': document.getElementById('rEmail').value.trim(),
+        'Interested in': document.getElementById('rInterest').value,
+        'Consent': 'Yes — agreed to be contacted by call, text, or email about the free review.'
+      };
     }
   });
 
-  setupLeadForm({
-    formId: 'joinForm', outputId: 'joinOutput', textId: 'joinText',
-    emailBtnId: 'joinEmailBtn', copyBtnId: 'joinCopyBtn', copyNoteId: 'joinCopyNote',
-    copyLabel: 'Copy Message Instead',
-    subject: function(){
-      var n = document.getElementById('jName').value.trim();
-      return 'Join the Team — Interest' + (n ? ' from ' + n : '');
-    },
-    buildBody: function(){
-      var lines = [
-        'Hi Jeremiah — I\'m interested in learning about joining your team.',
-        '',
-        'Name: ' + document.getElementById('jName').value.trim(),
-        'Phone: ' + document.getElementById('jPhone').value.trim(),
-        'Email: ' + document.getElementById('jEmail').value.trim()
-      ];
+  setupAjaxForm({
+    formId: 'joinForm', statusId: 'joinStatus',
+    nameId: 'jName', phoneId: 'jPhone', emailId: 'jEmail', consentId: 'jConsent',
+    subject: 'New Recruit Interest — Sheppard Life Co',
+    successHeading: 'you\'re on Jeremiah\'s list.',
+    successBody: 'Jeremiah will reach out shortly so you can talk through what joining the team involves — no pressure, just an honest conversation.',
+    buildPayload: function(){
+      var payload = {
+        'Name': document.getElementById('jName').value.trim(),
+        'Phone': document.getElementById('jPhone').value.trim(),
+        'Email': document.getElementById('jEmail').value.trim()
+      };
       var about = document.getElementById('jAbout').value.trim();
-      if (about) lines.push('About me: ' + about);
-      lines.push('Consent: Yes — I agree to be contacted by call, text, or email about joining the team.');
-      return lines.join('\n');
+      if (about) payload['About me'] = about;
+      payload['Consent'] = 'Yes — agreed to be contacted by call, text, or email about joining the team.';
+      return payload;
     }
   });
 </script>
